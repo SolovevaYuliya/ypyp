@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Расписание</title>
+  <link rel="stylesheet" href="/static/css/style.css?v=1.0.0">
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">📚</div>
+      <div class="app-title">Расписание</div>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-tab="itog">Расписание</button>
+      <button class="tab" data-tab="groups">Группы</button>
+      <button class="tab" data-tab="preps">Преподаватели</button>
+      <button class="tab" data-tab="auditorii">Аудитории</button>
+      <button class="tab" data-tab="objects">Предметы</button>
+    </div>
+    <div class="controls">
+      <!-- Выпадающее меню экспорта -->
+      <div class="dropdown">
+        <button id="export-dropdown-btn" class="btn">Экспорт ⬇</button>
+        <div id="export-menu" class="dropdown-menu hidden">
+          <button class="export-option" data-format="word">📝 Word (Расписание группы)</button>
+          <button class="export-option" data-format="pdf">📄 PDF (Приказ об утверждении)</button>
+          <button class="export-option" data-format="excel">📊 Excel (Ведомость нагрузки)</button>
+        </div>
+      </div>
+
+      <button id="theme-toggle" class="btn">🌗</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <main class="main-area">
+      <div class="toolbar">
+        <select id="filter-or-sort">
+          <option value="">Фильтр</option>
+        </select>
+        <input id="filter-input" placeholder="Поиск..." />
+        <button id="refresh-btn" class="btn">Обновить</button>
+        <button id="add-btn" class="btn primary">Добавить</button>
+        <button id="edit-btn" class="btn">Изменить</button>
+        <button id="delete-btn" class="btn danger">Удалить</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="main-table" class="table">
+          <thead><tr id="table-headers"></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </main>
+
+    <aside class="sidebar">
+      <h3>Статистика</h3>
+      <div id="stat-groups">Групп: 0</div>
+      <div id="stat-preps">Преподавателей: 0</div>
+      <div id="stat-aud">Аудиторий: 0</div>
+      <div id="stat-itog">Занятий: 0</div>
+    </aside>
+  </div>
+
+  <!-- Основное модальное окно -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-body">
+      <h3 id="modal-title">Форма</h3>
+      <div id="modal-fields"></div>
+      <div class="modal-actions">
+        <button id="modal-save" class="btn primary">Сохранить</button>
+        <button id="modal-cancel" class="btn">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно для экспорта Word -->
+  <div id="word-export-modal" class="modal hidden">
+    <div class="modal-body">
+      <h3>Экспорт расписания в Word</h3>
+      <div id="word-export-fields" style="display: flex; flex-direction: column; gap: 1rem;">
+        <label>
+          <span>Группа:</span>
+          <select id="word-export-group" style="width: 100%; padding: 0.5rem; margin-top: 0.3rem;">
+            <option value="">Выберите группу</option>
+          </select>
+        </label>
+        <label>
+          <span>Период с:</span>
+          <input type="date" id="word-export-date-from" style="width: 100%; padding: 0.5rem; margin-top: 0.3rem;">
+        </label>
+        <label>
+          <span>Период по:</span>
+          <input type="date" id="word-export-date-to" style="width: 100%; padding: 0.5rem; margin-top: 0.3rem;">
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button id="word-export-generate" class="btn primary">Сформировать</button>
+        <button id="word-export-cancel" class="btn">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js?v=1.0.4" defer></script>
+</body>
+</html>
